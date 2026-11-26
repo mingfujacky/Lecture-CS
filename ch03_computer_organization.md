@@ -183,9 +183,6 @@ CPU&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp
 - EEPROM (Electrically Erasable Programmable ROM): Erase electrically
 > Flash memory is essentially an evolution of EEPROM. It makes for mass-storage devices such as SSDs, USB flash drives, and memory cards.
 
-# Popular Memory Types
-![w:1000](asset/image/ch03_popular_memory_technology.png)
-
 # Beyond Von Neumann Architecture
 - We use bus (system bus) to illustrate the communication between CPU and main memory under Von Neumann architecture. It is a conceptual model to explain the transmission of address, control, and data . 
 - In reality, modern PC hardware has evolved into multiple specialized point-to-point interconnects, which are more efficient than a single system bus.
@@ -272,4 +269,41 @@ CPU&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp
 - Perform the decode step: CPU decodes the instruction in the IR to determine what operation to perform and what operands are needed. In this case, the instruction is a load instruction that specifies that the contents of memory address 0x6C should be loaded into register 5.
 - Perform the execute step: The CPU performs the operation specified by the instruction, which involves reading the contents of memory address 0x6C and loading it into register 5.
 
+# Backup - Popular Memory Types
+![w:1000](asset/image/ch03_popular_memory_technology.png)
 
+
+# Q1: When a CPU executes an addition instruction, which of the following best describes the roles of the Control Unit (CU) and the Arithmetic Logic Unit (ALU)?
+
+- (A) The CU performs addition, while the ALU decodes the instruction.
+- (B) The CU decodes the instruction and generates control signals, while the ALU performs addition.
+- (C) The CU and ALU each perform part of the addition operation.
+- (D) The ALU decodes the instruction and directs the CU to perform addition.
+
+# Q2: A device needs to store firmware that must retain its contents when the power is turned off. The firmware must also be electrically erasable and reprogrammable.
+
+Which of the following memory technologies is most suitable?
+- (A) PROM
+- (B) EPROM
+- (C) DRAM
+- (D) EEPROM
+
+# Q3: Suppose a computer uses 20-bit memory addresses, and each address corresponds to one byte. What is the maximum addressable memory capacity?
+- (A) 1 MB
+- (B) 512 KB
+- (C) 2 MB
+- (D) 4 MB
+
+# Q4:The CPU wants to write the value 100 to memory address 2000. Which of the following correctly represents the information transmitted through the three buses?
+Option|Address Bus|Data Bus|Control Bus
+-----|-----|-----|-----
+(A)|100|2000|WRITE
+(B)|2000|100|READ
+(C)|2000|100|WRITE
+(D)|100|2000|READ
+
+# Q5:A program repeatedly accesses the same data during execution. Which of the following best explains why cache memory can improve the program's performance?
+- (A) Cache increases the CPU clock rate.
+- (B) Cache increases the physical capacity of main memory.
+- (C) Cache increases the number of bits in the address bus.
+- (D) Cache reduces the number of accesses to main memory.

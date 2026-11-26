@@ -343,3 +343,39 @@ i|01101001
 
 MIDI = Digital music score + playing instructions
 MP3/WAV = Recorded sound
+
+# Q1: A digital system needs to represent 500 distinct states. What is the minimum number of bits required?
+
+- (A) 8 bits
+- (B) 9 bits
+- (C) 10 bits
+- (D) 11 bits
+
+# Q2: What is the decimal equivalent of the binary number 10110.101?
+
+- (A) 22.625
+- (B) 22.500
+- (C) 22.750
+- (D) 23.625
+
+# Q3:Which of the following is the 8-bit two's complement representation of the decimal number -45?
+
+- (A) 10101101
+- (B) 11010010
+- (C) 11010011
+- (D) 00101101
+
+# Q4: A company wants to store a logo that can be enlarged without losing image quality. Which representation is most suitable?
+
+- (A) An 8-bit grayscale bitmap
+- (B) An SVG vector image
+- (C) A 24-bit RGB bitmap
+- (D) A high-resolution bitmap
+
+# Q5: IEEE 754 Floating-Point Representation
+The binary number 101.101 is stored using IEEE 754 single-precision floating-point notation. What is its stored 8-bit exponent? Hint: The exponent is excessed by 127.
+
+- (A) 10000001
+- (B) 10000010
+- (C) 01111111
+- (D) 00000010

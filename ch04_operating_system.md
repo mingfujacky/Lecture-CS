@@ -173,16 +173,21 @@ style: |
 ```python
 # TestAndSet() is an atomic instruction with hardware support (no interruption allowed)
 def Test_and_Set(lock):
-  value = lock
+  old_value = lock
   lock = True
-  return value
+  return old_value
 
-shared data: lock = False # initial vale is False
+# shared variable
+lock = False # initial vale is False
 
-while Test_and_Set(not lock):
+while Test_and_Set(lock):
   pass
+
 # Execute critical section
+
+# Release the lock
 lock = False
+
 # Execute remainder section
 ```
 
@@ -190,7 +195,7 @@ lock = False
 - Processes block each other from continuing
 - Conditions required for deadlock
   - Competition for non-shareable resources.
-  - Resources are requested on a partial basis; that is, having received some resources, a process will return later to request more.
+  - Resources are requested on a partial basis; that is, having received some resources, a process will request more later. (hold and wait)
   - Once a resource has been allocated; it cannot be forcibly retrieved.
 
 # Deadlock Cases
@@ -221,3 +226,36 @@ lock = False
   - Auditing software (record and analyze activities)
   - Privilege levels & privileged instructions
 
+# 2026年最常見密碼還是「123456」！
+
+https://tech.udn.com/tech/story/123154/9895927?utm_source=udnpaper&utm_medium=email&utm_campaign=PIH0003
+
+# Q1: An application needs to communicate with a newly installed printer. Which operating system component is primarily responsible for translating commands into operations understood by the printer?
+- (A) Device driver
+- (B) Memory manager
+- (C) Scheduler
+- (D) Shell
+
+# Q2: A user launches the same application twice, creating two independent processes. Which statement is correct?
+- (A) Both processes must have the same process state.
+- (B) Both processes must have the same program counter value.
+- (C) Each process must execute a different program.
+- (D) Each process maintains its own execution state.
+
+# Q3: When the current process's time slice expires, why must the operating system save its execution state before switching to another process?
+- (A) To allow the process to resume execution later.
+- (B) To restart the process from its first instruction.
+- (C) To release all resources allocated to the process.
+- (D) To increase the priority of the process.
+
+# Q4: An operating system requires each process to request all the resources it needs at one time before execution. Which deadlock condition does this policy eliminate?
+- (A) Competition for non-shareable resources
+- (B) No preemption
+- (C) Hold and wait
+- (D) Exclusive access to resources
+
+# Q5: A shared lock is initially False. Process A executes the atomic instruction TestAndSet(lock) before Process B executes it. What values are returned to A and B, respectively?
+- (A) True, False
+- (B) False, False
+- (C) True, True
+- (D) False, True
