@@ -122,7 +122,7 @@ CSMA/CA (carrier sense, multiple access with collision avoidance)
 
 ![w:450](asset/image/ch05_access_points.png)
 
-# Connecting Networks
+# Connecting Networks (1/2)
 - Hub
   - Broadcasting messages to all connected devices.
 - Repeater
@@ -131,6 +131,8 @@ CSMA/CA (carrier sense, multiple access with collision avoidance)
 - Bridge
   - Only passing those messages addressed to the other side.
   - Connecting two **compatible** networks more eﬃciently.
+
+# Connecting Networks (2/2)
 - Switch
   - A bridge with multiple connections
   - Connecting several **compatible** networks more eﬃciently.
