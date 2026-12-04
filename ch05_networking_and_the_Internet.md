@@ -218,14 +218,46 @@ Internet Service Provider (ISP) allows customers to connect their domain to the 
 
 # Internet Addressing: IP Addresses
 - IP (Internet protocol) addresses
-  - 32 bits in IPv4 (eg. 140.112.18.33)
-  - 128 bits in IPv6 (eg. 2001:0db8:85a3:0000:0000:8a2e:0370:7334)
+  - 32 bits in IPv4 (eg. 140.112.18.33), 32 位元拆成 4 組、每組 8 位元的十進位數字（範圍 0～255）
+  - 128 bits in IPv6 (eg. 2001:0db8:85a3:0000:0000:8a2e:0370:7334), 以16位元為一組，每組以冒號「:」隔開，可以分為8組，每組以4個十六進制數字表示
 - Network identifier (by ICANN)
 - Host address (domain administrator)
 - Private IPv4 addresses are reserved for use within local networks and are not directly routable on the public Internet.
-  - 10.x.x.x
-  - 172.16.x.x
-  - 192.168.x.x
+  - 10.x.x.x, 172.16.x.x or 192.168.x.x
+
+# IP Addresses: IPv4 vs. IPv6 (1/2)
+
+An IP address is a numerical address used to identify a network interface card and deliver packets across networks.
+
+## IPv4 (Internet Protocol Version 4)
+
+| 140 | . | 112 | . | 18 | . | 33 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| 8 bits | | 8 bits | | 8 bits | | 8 bits |
+
+**4 groups × 8 bits = 32 bits**
+
+- Decimal notation (0–255 per group)
+- Groups separated by dots (`.`)
+- Approximately 4.29 billion addresses
+
+# IP Addresses: IPv4 vs. IPv6 (2/2)
+## IPv6 (Internet Protocol Version 6)
+
+| 2001 | : | 0db8 | : | 85a3 | : | 0000 | : | 0000 | : | 8a2e | : | 0370 | : | 7334 |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| 16 bits | | 16 bits | | 16 bits | | 16 bits | | 16 bits | | 16 bits | | 16 bits | | 16 bits |
+
+**8 groups × 16 bits = 128 bits**
+
+- Hexadecimal notation (0000–FFFF per group)
+- Groups separated by colons (`:`)
+- Approximately 3.4 × 10³⁸ addresses
+
+---
+
+**Why IPv6?** To overcome the limited address space of IPv4.
+
 
 # Internet Addressing: Host Name  
 - Domain name: assigned by a registrar, eg. GoDaddy is one of the ICANN-approved registrars
