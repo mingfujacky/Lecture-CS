@@ -216,18 +216,9 @@ Internet Service Provider (ISP) allows customers to connect their domain to the 
 - DSL, uses existing telephone lines to provide Internet access through an ISP. (ADSL)
 - Wireless, 4G and 5G
 
-# Internet Addressing: IP Addresses
-- IP (Internet protocol) addresses
-  - 32 bits in IPv4 (eg. 140.112.18.33), 32 位元拆成 4 組、每組 8 位元的十進位數字（範圍 0～255）
-  - 128 bits in IPv6 (eg. 2001:0db8:85a3:0000:0000:8a2e:0370:7334), 以16位元為一組，每組以冒號「:」隔開，可以分為8組，每組以4個十六進制數字表示
-- Network identifier (by ICANN)
-- Host address (domain administrator)
-- Private IPv4 addresses are reserved for use within local networks and are not directly routable on the public Internet.
-  - 10.x.x.x, 172.16.x.x or 192.168.x.x
+# IP Addresses: IPv4 or IPv6 (1/2)
 
-# IP Addresses: IPv4 vs. IPv6 (1/2)
-
-An IP address is a numerical address used to identify a network interface card and deliver packets across networks.
+An IP address is a numerical address used to identify a network interface and deliver packets across networks.
 
 ## IPv4 (Internet Protocol Version 4)
 
@@ -241,7 +232,7 @@ An IP address is a numerical address used to identify a network interface card a
 - Groups separated by dots (`.`)
 - Approximately 4.29 billion addresses
 
-# IP Addresses: IPv4 vs. IPv6 (2/2)
+# IP Addresses: IPv4 or IPv6 (2/2)
 ## IPv6 (Internet Protocol Version 6)
 
 | 2001 | : | 0db8 | : | 85a3 | : | 0000 | : | 0000 | : | 8a2e | : | 0370 | : | 7334 |
@@ -253,44 +244,53 @@ An IP address is a numerical address used to identify a network interface card a
 - Hexadecimal notation (0000–FFFF per group)
 - Groups separated by colons (`:`)
 - Approximately 3.4 × 10³⁸ addresses
-
 ---
-
 **Why IPv6?** To overcome the limited address space of IPv4.
 
+# IP Address Allocation Hierarchy in Taiwan
+- IP addresses are allocated in a hierarchical manner to ensure uniqueness and efficient routing.
+![w:600](asset/image/ch05_IP_address_allocation_hierarchy.png)
 
-# Internet Addressing: Host Name  
-- Domain name: assigned by a registrar, eg. GoDaddy is one of the ICANN-approved registrars
-- Domain name example: nycu.edu.tw
-  - Top-level domain: .com .au
-  - Second-level domain: nycu
-- Individual host names: assigned by domain owner
-  - Example: **www**.nycu.edu.tw
-- Translation between mnemonic addresses and IP addresses handled by domain name servers (DNS)
-- www.nycu.edu.tw --> 104.18.31.227  
+# Internet Address: Host Name + Domain Name
+- Domain name: assigned by a registrar
+- Host name: assigned by domain owner
+- Example: www.nycu.edu.tw
 
-# Domain name registration in Taiwan 
-- Domain name registration in Taiwan is overseen by the Taiwan Network Information Center (TWNIC).
-- In Taiwan, TWNIC manages the .tw top-level domain, while authorized domain registrars such as HiNet, Net-Chinese, and PChome provide domain name registration services.
+|Label|	Domain Level|	Managed by|
+|---|---|---|
+|tw| Top-Level Domain (TLD)|TWNIC|
+|edu| Second-Level Domain (SLD)|	Ministry of Education|
+|nycu| Third-Level Domain| NYCU |
+|www| Host name| Server administrator |
 
-![bg right:50% w:100%](asset/image/ch05_host_names.png)
+- Translation between host name + domain names and IP addresses handled by domain name servers (DNS). www.nycu.edu.tw --> 104.18.31.227  
+
+
+# Domain Name Registration Hierarchy in Taiwan
+![w:600](asset/image/ch05_domain_name_registration_hierarchy_in_taiwan.png)
+  
+# Public and Private IP Address
+|Identifier|	Example|	Assigned by|
+|---|---|---|
+|Public IP address|	203.0.113.10|	ISP or Internet registry|
+|Private IP address|	10.x.x.x, 172.16-31.x.x, 192.168.x.x|	DHCP server or network administrator|
+|Hostname|www|System administrator|
+|Domain name|	nycu.edu.tw|	Registered through a domain registrar|
 
 # Traditional Internet Applications
 - WWW (World Wide Web)
 - Email
-- File transfer
-- Remote login
-- Instant Messaging
-- Voice over IP
-- Video conferencing
+- Social media
+- Online meeting
 - Streaming
 - E-commerce
 - Cloud computing
 - Online gaming
+- ......
 
 # World Wide Web (WWW)
-Web servers store hypertext documents and serve them to clients (browsers) upon request.
-- Hypertext is a way to link documents together using hyperlinks.
+Web servers store **hypertext documents** and serve them to clients (browsers) upon request.
+- Hypertext is a way to link documents together using **hyperlinks**.
 - HTTP (Hypertext Transfer Protocol) is the protocol used for transferring hypertext documents on the Web.
 - Documents uniquely identified by URLs
 
@@ -319,92 +319,133 @@ Insert images
 ```  
 [HTML example](asset/html/index.html)
 
-# Internet Protocol
-- Layers
-  - Application: constructs message with address
-  - Transport: chops message into packets
-  - Network: handles routing through the Internet
-  - Link: handles actual transmission of packets
-- For OSI 7-layer model, check out http://en.wikipedia.org/wiki/OSI_model.
-- Port (not the I/O port)
-  - Port numbers are used by the transport layer to direct incoming messages to the correct application.
-  - Using port numbers to determine application units
-  - Incoming messages are delivered to diﬀerent applications by unique port numbers.
-  -  Some typical ports: ftp (21), telnet (23), ssh (22), http (80), etc.
-  
-# Internet Software Layers (1/2)
-- Application Layer: Creates Messages for Communication
-  - Provides Internet services to applications.
-  - Constructs messages for transmission over the Internet.
-  - Uses DNS to translate domain names into IP addresses.
+# Internet Communication Architecture
+- Internet communication involves many devices with different hardware, operating systems, applications, and network technologies. 
+- A standardized, layered communication architecture enables these heterogeneous systems to communicate reliably and efficiently.
+- Instead of solving the entire communication problem at once, a **layered architecture** divides it into smaller, well-defined problems that can be solved independently.
 
-- Transport Layer: Divides Messages into Segments
-  - Divides large messages into smaller segments.
-  - Uses sequence numbers to support proper reassembly (TCP).
-  - Manages end-to-end communication between applications.
+![w:500](asset/image/ch05_internet_communication_architecture.png)
 
-# Internet Software Layers (2/2)
-- Network Layer: Routes Packets Across Networks
-  - Determines how packets travel from source to destination.
-  - Uses IP addresses to identify sending and receiving devices.
-  - Forwards packets through interconnected networks.
-- Link Layer: Transmits Data Over a Network Link
-  - Transfers data between devices on the same network link.
-  - Transfers data between devices on the same network link.
-  - Uses hardware addresses (MAC addresses) when applicable.
-  - Handles framing and error detection.
+# Layer Architecture: TCP/IP Networking Model
+- Application layer: constructs message with address
+- Transport layer: chops message into packets
+- Network layer: handles routing through the Internet
+- Link layer: handles actual transmission of packets
 
-# Package Shipping
-- In package shipping, a sender wants to send a package to a receiver.
+# Data Transmission Under TCP/IP Networking Model
 
-![w:800](asset/image/ch05_package_shipping.png)
+![w:700](asset/image/ch05_package_shipping.png)
 
-# TCP / IP Suite
-- Transport Layer
-  - TCP (transmission control protocol)
-  - UDP (user datagram protocol): no notification before sending message, no retransmission service, no acknowledge of receiving
-    message.
-- Network Layer: routing based on IP (IPv4 and IPv6)
-- TCP and IP are two protocols, TCP/IP refers to a collection of protocols more than just TCP and IP.
-  - TCP: more reliable, less eﬃcient
-  - UDP: more eﬃcient, less reliable
+# Encapsulation and Unencapsulation
+![w:700](asset/image/ch05_package_shipping_2.png)
+
+# Network Port Number
+- It's a number that identifies a specific service or application on a server.
+  - Web Server (HTTP): 80
+  - Email (SMTP): 25
+- Port numbers help the client and server know which service to communicate with.
+  - For example, when a web browser wants to connect to a web server, it uses port 80 for HTTP or port 443 for HTTPS.
+- Standard services typically use predefined port numbers, but these ports can be changed.
+
+# IP Address vs. Network Port Number
+- An IP address identifies a host (computer or server) on a network.
+- A port number is a logical communication endpoint on a host.
+- IP address identifies a big building; and a port number identifies a specific room within that building.
+
+![w:700](asset/image/ch05_ip_address_and_port_number.png)
+
+# Lab of Enabling Web Server in Local Environment
+- Enable a local web server on port 8000
+  - In terminal, type 'python3 -m http.server 8000' to start a local web server.
+  - Open a web browser and go to 'http://127.0.0.1:8000' to access the web server.
+- Enable another local web server on port 9000
+  - Type'python3 -m http.server 9000' to start another local web server.
+  - Open 'http://127.0.0.1:9000' to access another web server.
+![w:300](asset/image/ch05_two_web_services.png)  
+
+> A single IP address can provide multiple network services through different port numbers.
 
 # Security
 - Attacks
-  - Malware (malicious software): virus, worm, Trojan horse, spyware, phishing
+  - Malware (malicious software)
   - Denial of service (DoS)
   - Spam
 
 - Protections
+  - Antivirus
   - Firewall
   - Spam filter
-  - Proxy
-  - Antivirus
 
-# Encryption
-- Encryption is used to protect data during transmission.
-- Symmetric encryption: same key for encryption and decryption.
-- Asymmetric encryption: public key for encryption, private key for decryption.
+# HTTPs: Encryption for Transmisison Protection
+- HTTPS stands for Hypertext Transfer Protocol Secure.
+- It is the secure version of HTTP.
+- It uses TLS (Transport Layer Security) to protect communication between a client and a web server.
+- The default port number is 443.
 
-# Transmisison Protection
-- SSL/TLS is a security protocol that encrypts communication between a client and a server, protecting sensitive information such as passwords and personal data.
-- sFTP, HTTPs, SSH
+![w:500](asset/image/ch05_http_https.svg)
 
-[![SSL/TLS](https://i.ytimg.com/vi/sEkw8ZcxtFk/mqdefault.jpg)](
-https://youtu.be/sEkw8ZcxtFk)
+# HTTPS Provides 3 Essential Security Features
+- Encryption: Protects data from being intercepted and read by unauthorized parties.
+- Authentication: Ensures that the client is communicating with the intended server.
+- Data integrity: Ensures that the data has not been modified during transmission.
 
-[![SSL/TLS](https://i.ytimg.com/vi/Kw2P1RR-3k8/mqdefault.jpg)](
-https://youtu.be/Kw2P1RR-3k8)
+# How does HTTPS Work?
 
+![bg right:40% w:90%](asset/image/ch05_https_work.svg)
 
+- The browser initiates a secure connection.
+- The server presents its digital certificate.
+- The browser verifies the server's identity, and both parties establish cryptographic keys.
+- Encrypted communication begins.
 
-# Asymmetric Encryption
-- Asymmetric encryption uses a pair of keys: a public key for encryption and a private key for decryption.
-- The public key can be shared with anyone, while the private key must be kept secret.
-- Common asymmetric encryption algorithms include RSA and ECC (Elliptic Curve Cryptography).
-![w:500](asset/image/ch05_asymmetric_encryption.png)
+# HTTP vs. HTTPs
+| Feature | HTTP | HTTPS |
+|---------|------|-------|
+| Encryption | No | Yes |
+| Integrity protection | No | Yes |
+| Server authentication | No | Yes |
+| Default port | 80 | 443 |
+| Security protocol | None | TLS |
+| URL scheme | http:// | https:// |
 
-# RSA Algorithms
+>HTTPs ensures secure communication, but it does not guarantee that a website is trustworthy.
 
-[![RSA Algorithms](https://i.ytimg.com/vi/fBtnqkVSg_I/mqdefault.jpg)](
-https://youtu.be/fBtnqkVSg_I?si=4WDLxdaAJYt1aVSP)
+# Q1: Which type of network typically connects computers within a school building or an office?
+
+A. Personal Area Network (PAN)
+B. Local Area Network (LAN)
+C. Metropolitan Area Network (MAN)
+D. Wide Area Network (WAN)
+
+# Q2: What is the primary reason for introducing IPv6?
+
+A. To improve wireless transmission speed.
+B. To replace domain names.
+C. To reduce the number of network devices.
+D. To overcome the limited address space of IPv4.
+
+# Q3:Consider the following URL:
+https://www.nycu.edu.tw/nycu/ch/index
+
+Which part specifies the path to the resource on the web server?
+A. https
+B. www
+C. nycu.edu.tw
+D. /nycu/ch/index
+
+# Q4: A user visits a fraudulent shopping website that uses HTTPS and has a valid digital certificate. The browser establishes a secure connection without displaying any security warnings.
+
+Which of the following conclusions is correct?
+
+A. The communication is encrypted, but the website may still be fraudulent.
+B. The valid digital certificate guarantees that the website is trustworthy.
+C. HTTPS prevents the website from collecting the user's personal information.
+D. The website cannot be fraudulent because HTTPS provides server authentication.
+
+# Q5: A company has two compatible LANs. Most network traffic occurs within each LAN, but some devices need to communicate across the two LANs. 
+Which device is most appropriate for connecting them while minimizing unnecessary traffic between the two LANs?
+
+A. Hub
+B. Repeater
+C. Bridge
+D. Access Point
