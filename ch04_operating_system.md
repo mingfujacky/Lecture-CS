@@ -171,24 +171,27 @@ style: |
 
 # Psudo Code of Test-and-Set approach
 ```python
-# TestAndSet() is an atomic instruction with hardware support (no interruption allowed)
-def Test_and_Set(lock):
-  old_value = lock
-  lock = True
-  return old_value
+# Test_and_Set() is a hardware-supported atomic instruction.
+# Reading and updating the lock occur as one indivisible operation. (no interruption allowed)
+def Test_and_Set():
+    global lock
+    old_value = lock
+    lock = True
+    return old_value
 
-# shared variable
-lock = False # initial vale is False
+# Shared variable
+lock = False  # Initially unlocked
 
-while Test_and_Set(lock):
-  pass
+# Entry section (busy waiting)
+while Test_and_Set():
+    pass
 
-# Execute critical section
+# Critical section
 
-# Release the lock
+# Exit section (release the lock)
 lock = False
-
-# Execute remainder section
+   
+# Remainder section
 ```
 
 # Deadlock
